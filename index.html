@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our 4th Anniversary ❤️</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #c1dee6, #115c52);
+      color: #333;
+    }
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    header h1 { font-size: 3rem; margin-bottom: 0.5rem; }
+    header p { font-size: 1.2rem; max-width: 600px; }
+
+    .countdown {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .time-box {
+      background: white;
+      padding: 1rem;
+      border-radius: 16px;
+      min-width: 80px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    .time-box h2 { margin: 0; font-size: 2rem; color: #ee5a78; }
+    .time-box span { font-size: 0.8rem; }
+
+    section {
+      padding: 4rem 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .cta {
+      background: white;
+      border-radius: 24px;
+      padding: 3rem;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    .cta h2 { font-size: 2rem; }
+    .cta button {
+      margin-top: 1rem;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 999px;
+      background: #ee5a78;
+      color: white;
+      cursor: pointer;
+    }
+
+    .gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+    .gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .gallery video {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.media-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.caption {
+  font-size: 0.85rem;
+  text-align: center;
+  color: #fff;
+  opacity: 0.9;
+}
+
+    .wrapped {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    .card h3 { margin-top: 0; color: #ee5a78; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: white;
+    }
+
+    .wrapped-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  animation: fadeUp 0.8s ease both;
+}
+
+.caption {
+  font-size: 0.8rem;
+  text-align: center;
+  color: #ffffff;
+  opacity: 0.9;
+  letter-spacing: 0.3px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wrapped-item {
+  max-width: 420px;
+  margin: auto;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.wrapped-item.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wrapped-item img,
+.wrapped-item video {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.caption {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: #fff;
+  opacity: 0.9;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+<audio id="bgMusic" autoplay loop muted>
+  <source src="media/music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Music Button -->
+<button id="musicBtn"
+  style="position:fixed; bottom:20px; right:20px; z-index:2000;
+         background:white; border:none; border-radius:999px;
+         padding:0.7rem 1.2rem; box-shadow:0 10px 20px rgba(0,0,0,0.2);
+         cursor:pointer;">
+  🔊 Play Music
+</button>
+
+
+
+<header>
+  <h1>4 Years of Us 👅</h1>
+  <p>From late-night talks to a year full of questionable decisions from us — counting down to our special day.</p>
+
+  
+    <div class="countdown">
+  <div class="time-box"><h2 id="days">0</h2><span>Days</span></div>
+  <div class="time-box"><h2 id="hours">0</h2><span>Hours</span></div>
+  <div class="time-box"><h2 id="minutes">0</h2><span>Minutes</span></div>
+  <div class="time-box"><h2 id="seconds">0</h2><span>Seconds</span></div>
+</div>
+
+  </div>
+</header>
+
+<section>
+<div class="cta">
+<h2>Hey bro, ready for a recap?</h2>
+<p>Click this when you’re ready.</p>
+<button onclick="openLetter()">Open this shiiii 💌</button>
+</div>
+<!-- Love Letter Modal -->
+<div id="letterModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); align-items:center; justify-content:center; z-index:1000;">
+<div style="
+  background:white;
+  max-width:500px;
+  max-height:80vh;
+  padding:2.5rem;
+  border-radius:24px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  overflow-y:auto;
+">
+<h2 style="color:#ee5a78;">Dear Sid</h2>
+<p style="line-height:1.7; font-size:1.05rem;">
+Four years togetherrrr yayyyyy!!!! This was actually made because i saw it on insta hehe hope you like itttt otherwise my efforts have been wasted ahhh 😥. Anyways babyyy I have had a very fun year with you and I hope we can keep going strong like this. I may not be the best at being cringeyyyy with you but I hope you know I really love you and wouldn't trade you for anyone else (aru manche bhar ma jawos like ewww boysss). We have grown a lot more closer this year as well and as i have put in the previous caption made a lot of questionable decisions tara life ma adventure hunu parcha kyaaaa nabha ta boring bhai halyo ni hainaa sangai jhandai jhandai le moryo bhane po ajai close huncha ta 😂 
+(ghanta laptop ma lekheko emoji harui add bhayena). Anyways chakkai lagdo manche hudai garnu parcha ho ahni etc etc j mo sadai bhanchu lamo lekhnu pani hudaina nabha ka atawnu so teiti… I LOVEEEE YOUUU BABYYYY MWAHHH (yo chai aru kosle na dekhos hamro bich mai hehe lus bye).
+Let us keep growing and learning togetherrr!!!
+
+</p>
+<p style="margin-top:1.5rem; font-weight:600;">Forever yours ❤️</p>
+<button onclick="closeLetter()" style="margin-top:1.5rem; padding:0.6rem 1.8rem; border:none; border-radius:999px; background:#ee5a78; color:white; cursor:pointer;">Close</button>
+</div>
+</div>
+
+
+</section>
+
+<section>
+  <h2 style="text-align:center">Our Year Wrapped 📸</h2>
+  <div class="gallery">
+
+  <div class="wrapped-item">
+    <img src="media/img1.jpg" />
+    <p class="caption">Juice ko colour lageko harenta 👅</p>
+  </div>
+
+  <div class="wrapped-item">
+    <video src="media/vd1.mp4" muted autoplay loop playsinline></video>
+    <p class="caption"> Umbrella fight 😂</p>
+  </div>
+
+  <div class="wrapped-item">
+    <img src="media/img2.jpg" />
+    <p class="caption">Slayyy 👅</p>
+  </div>
+
+  <div class="wrapped-item">
+    <video src="media/vd2.mp4" muted autoplay loop playsinline></video>
+    <p class="caption">Nini lai uncle jasto fit ma bhetyoww hehe</p>
+  </div>
+
+  <div class="wrapped-item">
+    <img src="media/img3.jpg" />
+    <p class="caption">Struggling not to laugh 🤭</p>
+  </div>
+
+  <div class="wrapped-item">
+    <video src="media/vd3.mp4" muted autoplay loop playsinline></video>
+    <p class="caption"> Dance hebbi lagdyo ni baby ko 😂</p>
+  </div>
+
+  <div class="wrapped-item">
+    <img src="media/img4.jpg" />
+    <p class="caption">Cringeyyyy 💖 </p>
+  </div>
+
+  <div class="wrapped-item">
+    <video src="media/vd4.mp4" muted autoplay loop playsinline></video>
+    <p class="caption">First mutton 💀 Ghar ma na chal pawos</p>
+  </div>
+
+  <div class="wrapped-item">
+    <img src="media/img5.jpg" />
+    <p class="caption">My fac pic of us frfr 😇</p>
+  </div>
+
+  <div class="wrapped-item">
+    <video src="media/vd5.mp4" muted autoplay loop playsinline></video>
+    <p class="caption"> Kolkata pani pugyoo 🤣🤣</p>
+  </div>
+
+  <div class="wrapped-item">
+    <img src="media/img6.jpg" />
+    <p class="caption">Face mask hami le mattai layo nii 😎 </p>
+  </div>
+
+  <div class="wrapped-item">
+    <video src="media/vd6.mp4" muted autoplay loop playsinline></video>
+    <p class="caption">Make out spot bhandeko hare bro le 🤐</p>
+  </div>
+
+  <div class="wrapped-item">
+    <img src="media/img7.jpg" />
+    <p class="caption">Take a sec to look at my beauty gng </p>
+  </div>
+
+  <div class="wrapped-item">
+    <video src="media/vd7.mp4" muted autoplay loop playsinline></video>
+    <p class="caption"> Dance hebbi lagdyo ni baby ko pt2 😂</p>
+  </div>
+
+  <div class="wrapped-item">
+    <img src="media/img8.jpg" />
+    <p class="caption">15000 ko bouquet hare patawchaw💀</p>
+  </div>
+
+  <div class="wrapped-item">
+    <video src="media/vd8.mp4" muted autoplay loop playsinline></video>
+    <p class="caption">SURPRISEEE heheeeee 😎💋</p>
+  </div>
+
+</div>
+
+</section>
+
+
+<footer>
+  <p>Forever yours — Happy 4th Anniversary BABYYYYYY ❤️</p>
+</footer>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  const musicBtn = document.getElementById("musicBtn");
+  let isPlaying = false;
+
+  // Try autoplay on page load (muted)
+  window.addEventListener("load", () => {
+    music.play().then(() => {
+      // Autoplay succeeded (muted)
+    }).catch(() => {
+      // Autoplay blocked (normal)
+    });
+  });
+
+  // Unmute & play on ANY interaction
+  document.addEventListener("click", () => {
+    if (!isPlaying) {
+      music.muted = false;
+      music.play();
+      isPlaying = true;
+      musicBtn.innerText = "🔈 Pause Music";
+    }
+  }, { once: true });
+
+  // Manual toggle
+  musicBtn.addEventListener("click", (e) => {
+    e.stopPropagation(); // prevent double trigger
+    if (isPlaying) {
+      music.pause();
+      musicBtn.innerText = "🔊 Play Music";
+    } else {
+      music.muted = false;
+      music.play();
+      musicBtn.innerText = "🔈 Pause Music";
+    }
+    isPlaying = !isPlaying;
+  });
+
+  
+  const wrappedItems = document.querySelectorAll(".wrapped-item");
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  wrappedItems.forEach(item => observer.observe(item));
+
+
+
+  /* ---------- COUNTDOWN TIMER ---------- */
+  function getTargetDate() {
+    const now = new Date();
+    let year = now.getFullYear();
+    let target = new Date(year, 11, 31, 0, 0, 0); // Dec 31
+
+    if (now > target) {
+      target = new Date(year + 1, 11, 31, 0, 0, 0);
+    }
+    return target;
+  }
+
+  const targetDate = getTargetDate();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance < 0) return;
+
+    document.getElementById("days").innerText =
+      Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    document.getElementById("hours").innerText =
+      Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+    document.getElementById("minutes").innerText =
+      Math.floor((distance / (1000 * 60)) % 60);
+
+    document.getElementById("seconds").innerText =
+      Math.floor((distance / 1000) % 60);
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  function openLetter() {
+    document.getElementById("letterModal").style.display = "flex";
+  }
+
+  function closeLetter() {
+    document.getElementById("letterModal").style.display = "none";
+  }
+
+
+</script>
+
+
+</body>
+</html>
